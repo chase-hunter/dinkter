@@ -104,15 +104,6 @@
     color: #9d9283;
   }
 
-  figcaption {
-    margin-top: 14px;
-    text-align: center;
-    font-family: var(--font-hand);
-    font-weight: 700;
-    font-size: 2rem;
-    line-height: 1;
-    color: var(--ink);
-  }
 
   @media (prefers-reduced-motion: reduce) {
     .polaroid { transition: none; }
@@ -124,10 +115,9 @@
     <figure class="polaroid">
       <span class="tape" aria-hidden="true"></span>
       <div class="frame" id="frame">
-        <img src="photos/dog1.jpg" alt="A dog" onerror="document.getElementById('frame').classList.add('is-empty')">
+        <img src="photos/dog1.jpg" alt="A small long-haired dog with large upright ears looking up at the camera" onerror="document.getElementById('frame').classList.add('is-empty')">
         <div class="empty">first photo goes here<small>photos/dog1.jpg</small></div>
       </div>
-      <figcaption>good boy</figcaption>
     </figure>
   </main>
 </body>
