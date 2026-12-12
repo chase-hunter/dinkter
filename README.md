@@ -1,5 +1,5 @@
-# dinkter.com
+# dinkter
 
-A scrapbook of dog photos. Static site, no build step, served by GitHub Pages.
+A scrapbook of dog photos. Static site served by Cloudflare Workers static assets.
 
-Add photos to `photos/` and reference them in `index.html`.
+Site files live in `public/`. Add photos to `public/photos/` and reference them in `public/index.html`.
