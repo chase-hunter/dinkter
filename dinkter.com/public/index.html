@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dinkter</title>
+<meta name="description" content="A scrapbook of dog photos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Layout: one taped polaroid, centered on a corkboard-toned paper sheet. */
+  :root {
+    --bg: #d9cfbf;
+    --bg-dot: #cbbfac;
+    --paper: #fbf8f2;
+    --ink: #3a332b;
+    --ink-soft: #7a6f61;
+    --tape: rgba(226, 196, 120, 0.72);
+    --shadow: rgba(58, 51, 43, 0.28);
+    --font-hand: "Caveat", "Bradley Hand", "Segoe Script", cursive;
+    --font-ui: "DM Sans", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #26221d;
+      --bg-dot: #2f2a24;
+      --paper: #ece6da;
+      --ink: #2c2620;
+      --ink-soft: #a89d8d;
+      --tape: rgba(214, 178, 96, 0.75);
+      --shadow: rgba(0, 0, 0, 0.55);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--bg-dot) 1.2px, transparent 1.4px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-family: var(--font-ui);
+    display: grid;
+    place-items: center;
+    padding: 24px max(16px, env(safe-area-inset-left, 0px)) 24px max(16px, env(safe-area-inset-right, 0px));
+    overflow-x: hidden;
+  }
+
+  .polaroid {
+    position: relative;
+    margin: 0;
+    width: min(100%, 440px);
+    background: var(--paper);
+    padding: 16px 16px 20px;
+    border-radius: 2px;
+    box-shadow: 0 1px 2px var(--shadow), 0 18px 34px -10px var(--shadow);
+    transform: rotate(-2.2deg);
+    transition: transform 0.35s ease;
+  }
+  .polaroid:hover { transform: rotate(0deg) scale(1.015); }
+
+  .tape {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    width: 112px;
+    height: 32px;
+    background: var(--tape);
+    transform: translateX(-50%) rotate(3deg);
+    clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 100% 0, 96% 50%, 100% 100%, 12% 100%, 8% 90%, 4% 100%, 0 92%, 3% 50%);
+  }
+
+  .frame {
+    aspect-ratio: 1 / 1;
+    background: #1f1b17;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+  .frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .empty {
+    display: none;
+    text-align: center;
+    padding: 24px;
+    color: #cfc4b2;
+    font-family: var(--font-hand);
+    font-size: 1.7rem;
+    line-height: 1.2;
+  }
+  .frame.is-empty { background: repeating-linear-gradient(45deg, #2a2520, #2a2520 12px, #302a24 12px, #302a24 24px); }
+  .frame.is-empty img { display: none; }
+  .frame.is-empty .empty { display: block; }
+  .empty small {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-ui);
+    font-size: 0.8rem;
+    color: #9d9283;
+  }
+
+  figcaption {
+    margin-top: 14px;
+    text-align: center;
+    font-family: var(--font-hand);
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .polaroid { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <main>
+    <figure class="polaroid">
+      <span class="tape" aria-hidden="true"></span>
+      <div class="frame" id="frame">
+        <img src="photos/dog1.jpg" alt="A dog" onerror="document.getElementById('frame').classList.add('is-empty')">
+        <div class="empty">first photo goes here<small>photos/dog1.jpg</small></div>
+      </div>
+      <figcaption>good boy</figcaption>
+    </figure>
+  </main>
+</body>
+</html>
